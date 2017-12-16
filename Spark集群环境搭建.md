@@ -21,7 +21,8 @@ exit
 cat id_rsa_30.pub >> authorized_keys
 ```
 ## 软件下载 ##
-&nbsp;&nbsp;jdk-8u152-linux-x64.tar.gz &nbsp;&nbsp;http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
+&nbsp;&nbsp;jdk-8u152-linux-x64.tar.gz
+http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
 # JDK、SCALA #
 
 # HADOOP #
