@@ -21,8 +21,7 @@ exit
 cat id_rsa_30.pub >> authorized_keys
 ```
 ## 软件下载 ##
-&nbsp;&nbsp;jdk-8u152-linux-x64.tar.gz
-http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
+&nbsp;&nbsp;&nbsp;&nbsp;[jdk-8u152-linux-x64](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)&nbsp;&nbsp;&nbsp;&nbsp;[scala-2.11.8](http://www.scala-lang.org/download/2.11.8.html)&nbsp;&nbsp;&nbsp;&nbsp;[hadoop-2.7.4](http://www.apache.org/dyn/closer.cgi/hadoop/common/hadoop-2.7.4/hadoop-2.7.4.tar.gz)&nbsp;&nbsp;&nbsp;&nbsp;[spark-2.1.2-bin-hadoop2.7](https://www.apache.org/dyn/closer.lua/spark/spark-2.1.2/spark-2.1.2-bin-hadoop2.7.tgz)
 # JDK、SCALA #
 
 # HADOOP #
