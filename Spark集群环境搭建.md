@@ -25,13 +25,24 @@ cat id_rsa_30.pub >> authorized_keys
 # JDK、SCALA #
 ```
 tar -xzvf jdk-8u152-linux-x64.tar.gz
+
 vi /etc/profile
     export JAVA_HOME=/home/jdk1.8.0_152
     export PATH=$JAVA_HOME/bin:$PATH
-
 source /etc/profile
 
 java -version
+
+
+tar -xzvf scala-2.11.8.tgz
+
+vi /etc/profile
+    export JAVA_HOME=/home/jdk1.8.0_152
+    export SCALA_HOME=/home/scala-2.11.8
+    export PATH=$JAVA_HOME/bin:$SCALA_HOME/bin:$PATH
+source /etc/profile
+
+scala -version
 ```
 # HADOOP #
 
