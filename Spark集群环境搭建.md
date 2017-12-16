@@ -48,5 +48,20 @@ scala -version
 # HADOOP #
 `tar -xzvf hadoop-2.7.4.tar.gz`
 <br>`mkdir /data/hadoop/tmp,/data/hadoop/hdfs/data,/data/hadoop/hdfs/name`
+```
+vi core-site.xml
+    <property>
+        <name>fs.defaultFS</name>
+        <value>hdfs://192.168.80.1:9000</value>
+    </property>
+    <property>
+        <name>hadoop.tmp.dir</name>
+        <value>file:/home/hadoop/tmp</value>
+    </property>
+    <property>
+        <name>io.file.buffer.size</name>
+        <value>131702</value>
+    </property>
+```
 
 # SPARK #
