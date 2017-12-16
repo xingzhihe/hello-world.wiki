@@ -34,6 +34,7 @@ source /etc/profile
 java -version
 
 
+
 tar -xzvf scala-2.11.8.tgz
 
 vi /etc/profile
