@@ -26,8 +26,8 @@ cat id_rsa_30.pub >> authorized_keys
 ```
 tar -xzvf jdk-8u152-linux-x64.tar.gz
 vi /etc/profile
-&nbsp;&nbsp;export JAVA_HOME=/home/jdk1.8.0_152
-export PATH=$JAVA_HOME/bin:$PATH
+    export JAVA_HOME=/home/jdk1.8.0_152
+    export PATH=$JAVA_HOME/bin:$PATH
 
 source /etc/profile
 
