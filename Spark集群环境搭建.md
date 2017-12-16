@@ -47,6 +47,6 @@ scala -version
 ```
 # HADOOP #
 `tar -xzvf hadoop-2.7.4.tar.gz`
-`mkdir /data/hadoop/tmp,/data/hadoop/hdfs/data,/data/hadoop/hdfs/name`
+<br>`mkdir /data/hadoop/tmp,/data/hadoop/hdfs/data,/data/hadoop/hdfs/name`
 
 # SPARK #
