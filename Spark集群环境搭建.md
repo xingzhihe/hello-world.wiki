@@ -11,8 +11,10 @@
 <br>&nbsp;&nbsp;install lrzsz：`yum install -y lrzsz`
 # 准备工作 #
 ## SSH免密登陆 ##
-```ssh-keygen -t rsa
-<br>cat id_rsa.pub >> authorized_keys```
+```
+ssh-keygen -t rsa
+cat id_rsa.pub >> authorized_keys
+```
 
 ## 软件下载 ##
 # JDK、SCALA #
