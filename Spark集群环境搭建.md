@@ -14,9 +14,14 @@
 ```
 ssh-keygen -t rsa
 cat id_rsa.pub >> authorized_keys
-```
 
+ssh root@192.168.80.30
+scp id_rsa.pub root@192.168.80.1:/root/.ssh/id_rsa_30.pub
+exit
+cat id_rsa_30.pub >> authorized_keys
+```
 ## 软件下载 ##
+&nbsp;&nbsp;jdk-8u152-linux-x64.tar.gz &nbsp;&nbsp;http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
 # JDK、SCALA #
 
 # HADOOP #
