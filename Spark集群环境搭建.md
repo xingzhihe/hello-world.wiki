@@ -63,5 +63,93 @@ vi core-site.xml
         <value>131702</value>
     </property>
 ```
+```
+vi hdfs-site.xml
+    <property>
+        <name>dfs.namenode.name.dir</name>
+        <value>file:/data/hadoop/hdfs/name</value>
+    </property>
+    <property>
+        <name>dfs.datanode.data.dir</name>
+        <value>file:/data/hadoop/hdfs/data</value>
+    </property>
+    <property>
+        <name>dfs.replication</name>
+        <value>2</value>
+    </property>
+    <property>
+        <name>dfs.namenode.secondary.http-address</name>
+        <value>192.168.80.10:9001</value>
+    </property>
+    <property>
+        <name>dfs.webhdfs.enabled</name>
+        <value>true</value>
+    </property>
+    <property>
+        <name>dfs.namenode.datanode.registration.ip-hostname-check</name>
+        <value>false</value>
+    </property>
+```
+```
+vi mapred-site.xml
+    <property>
+        <name>mapreduce.framework.name</name>
+        <value>yarn</value>
+    </property>
+    <property>
+        <name>mapreduce.jobhistory.address</name>
+        <value>192.168.80.1:10020</value>
+    </property>
+    <property>
+        <name>mapreduce.jobhistory.webapp.address</name>
+        <value>192.168.80.1:19888</value>
+    </property>
+```
+```
+vi yarn-site.xml
+    <property>
+        <name>yarn.nodemanager.aux-services</name>
+        <value>mapreduce_shuffle</value>
+    </property>
+    <property>
+        <name>yarn.nodemanager.auxservices.mapreduce.shuffle.class</name>
+        <value>org.apache.hadoop.mapred.ShuffleHandler</value>
+    </property>
+    <property>
+        <name>yarn.resourcemanager.address</name>
+        <value>192.168.80.1:8032</value>
+    </property>
+    <property>
+        <name>yarn.resourcemanager.scheduler.address</name>
+        <value>192.168.80.1:8030</value>
+    </property>
+    <property>
+        <name>yarn.resourcemanager.resource-tracker.address</name>
+        <value>192.168.80.1:8031</value>
+    </property>
+    <property>
+        <name>yarn.resourcemanager.admin.address</name>
+        <value>192.168.80.1:8033</value>
+    </property>
+    <property>
+        <name>yarn.resourcemanager.webapp.address</name>
+        <value>192.168.80.1:8088</value>
+    </property>
+```
+```
+vi hadoop-env.sh
+    export JAVA_HOME=/home/jdk1.8.0_152
+```
+```
+vi yarn-env.sh
+    export JAVA_HOME=/home/jdk1.8.0_152
+```
+```
+vi slaves
+    192.168.80.10
+    192.168.80.20
+    192.168.80.30
+    192.168.80.40
+```
 
 # SPARK #
