@@ -153,3 +153,17 @@ vi slaves
 ```
 
 # SPARK #
+```
+tar -xzvf spark-2.1.2-bin-hadoop2.7.tgz
+
+vi /etc/profile
+    export JAVA_HOME=/home/jdk1.8.0_152
+    export SCALA_HOME=/home/scala-2.11.8
+    export HADOOP_HOME=/home/hadoop-2.7.4
+    export SPARK_HOME=/home/spark-2.1.2-bin-hadoop2.7
+    export PATH=$JAVA_HOME/bin:$SCALA_HOME/bin:$HADOOP_HOME/sbin:$SPARK_HOME/bin:$PATH
+
+source /etc/profile
+```
+`cp spark-env.sh.template spark-env.sh`
+<br>`cp slaves.template  slaves`
