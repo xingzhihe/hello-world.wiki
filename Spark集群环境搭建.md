@@ -167,3 +167,23 @@ source /etc/profile
 ```
 `cp spark-env.sh.template spark-env.sh`
 <br>`cp slaves.template  slaves`
+```
+vi spark-env.sh
+    #指定JAVA_HOME位置
+    export JAVA_HOME=/home/jdk1.8.0_152
+    #指定spark老大Master的IP
+    export SPARK_MASTER_IP=192.168.80.20
+    #指定spark老大Master的端口
+    export SPARK_MASTER_PORT=7077
+    #指定可用的CPU内核数量(默认:所有可用，实际使用时没有配置最后这两个参数)
+    export SPARK_WORKER_CORES=4
+    #作业可使用的内存容量，默认格式为1000m或者2g(默认:所有RAM去掉给操作系统用的1GB)
+    export SPARK_WORKER_MEMORY=2g
+```
+```
+vi slaves
+    192.168.80.1
+    192.168.80.10
+    192.168.80.30
+    192.168.80.40
+```
