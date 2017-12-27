@@ -237,3 +237,23 @@ vi /home/hadoop-2.7.4/etc/hadoop/core-site.xml
       <value>*</value>
     </property>
 ```
+```
+bin/sqoop2-tool verify
+bin/sqoop2-server start
+```
+```
+#创建 link和job 参考文档：https://yq.aliyun.com/articles/73582
+bin/sqoop2-shell
+sqoop:000> set server --host localhost --port 12000 --webapp sqoop
+sqoop:000> show version --all
+sqoop:000> set option --name verbose --value true
+sqoop:000> show connector
+sqoop:000> create link -c generic-jdbc-connector  ( mysql_company_link)
+sqoop:000> create link -c hdfs-connector ( hdfs_gs_company_link)
+sqoop:000> create job -f "mysql_company_link" -t "hdfs_gs_company_link"  ( job_gs_company)
+sqoop:000> start job -n job_gs_company
+```
+```
+#启动JobHistory服务
+/home/hadoop-2.7.4/sbin/mr-jobhistory-daemon.sh start historyserver
+```
