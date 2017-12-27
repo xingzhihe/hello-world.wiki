@@ -162,7 +162,7 @@ systemctl stop firewalld.service
 systemctl disable firewalld.service
 ```
 http://192.168.80.1:8088/
-http://192.168.80.1:50070/
+<br>http://192.168.80.1:50070/
 
 # SPARK #
 ```
@@ -199,3 +199,14 @@ vi slaves
     192.168.80.30
     192.168.80.40
 ```
+```
+sbin/start-all.sh
+or
+sbin/start-master.sh -h 192.168.80.20
+sbin/start-slave.sh spark://192.168.80.20:7077
+```
+```
+sbin/spark-shell  --master spark://192.168.80.20:7077
+sc.textFile("hdfs://192.168.80.1:9000/softwares/集群环境搭建.txt").flatMap(_.split(" ")).map((_,1)).reduceByKey(_+_).saveAsTextFile("hdfs://192.168.80.1:9000/output")
+```
+http://192.168.80.20:8080/
