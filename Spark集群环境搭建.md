@@ -152,7 +152,9 @@ vi slaves
 ```
 bin/hdfs namenode -format
 sbin/start-all.sh
+
 or
+
 sbin/start-dfs.sh
 sbin/start-yarn.sh
 ```
@@ -201,7 +203,9 @@ vi slaves
 ```
 ```
 sbin/start-all.sh
+
 or
+
 sbin/start-master.sh -h 192.168.80.20
 sbin/start-slave.sh spark://192.168.80.20:7077
 ```
