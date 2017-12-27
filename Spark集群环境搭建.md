@@ -214,3 +214,26 @@ sbin/spark-shell  --master spark://192.168.80.20:7077
 sc.textFile("hdfs://192.168.80.1:9000/softwares/集群环境搭建.txt").flatMap(_.split(" ")).map((_,1)).reduceByKey(_+_).saveAsTextFile("hdfs://192.168.80.1:9000/output")
 ```
 http://192.168.80.20:8080/
+# Sqoop #
+`tar -xzvf sqoop-1.99.7-bin-hadoop200.tar.gz`
+<br>`mkdir extra`
+<br>`cp mysql-connector-java-6.0.5.jar extra/`
+```
+vi conf/sqoop.properties
+    org.apache.sqoop.submission.engine.mapreduce.configuration.directory=/home/hadoop-2.7.4/etc/hadoop
+
+    org.apache.sqoop.security.authentication.type=SIMPLE  
+    org.apache.sqoop.security.authentication.handler=org.apache.sqoop.security.authentication.SimpleAuthenticationHandler  
+    org.apache.sqoop.security.authentication.anonymous=true 
+```
+```
+vi /home/hadoop-2.7.4/etc/hadoop/core-site.xml
+    <property>
+      <name>hadoop.proxyuser.root.hosts</name>
+      <value>*</value>
+    </property>
+    <property>
+      <name>hadoop.proxyuser.root.groups</name>
+      <value>*</value>
+    </property>
+```
