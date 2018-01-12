@@ -22,14 +22,21 @@ cat id_rsa_30.pub >> authorized_keys
 &nbsp;&nbsp;&nbsp;&nbsp;[kafka_2.11-1.0.0](https://www.apache.org/dyn/closer.cgi?path=/kafka/1.0.0/kafka_2.11-1.0.0.tgz)&nbsp;&nbsp;&nbsp;&nbsp;[zookeeper-3.4.11](https://www.apache.org/dyn/closer.cgi/zookeeper/)
 # Zookeeper #
 ```
-tar -xzvf jdk-8u152-linux-x64.tar.gz
+tar -xzvf zookeeper-3.4.11.tar.gz
+mv zookeeper-3.4.11 /usr/local
 
-vi /etc/profile
-    export JAVA_HOME=/home/jdk1.8.0_152
-    export PATH=$JAVA_HOME/bin:$PATH
-source /etc/profile
+cd /data
+mkdir zookeeper
+cd zookeeper
+echo 0 > myid
 
-java -version
+cd /usr/local/zookeeper-3.4.11/conf
+cp zoo_sample.cfg zoo.cfg
+vi zoo.cfg
+    dataDir=/data/zookeeper
+    server.0=192.168.80.10:20881:30881
+    server.1=192.168.80.20:20882:30882
+    server.2=192.168.80.30:20883:30883
 
 
 
