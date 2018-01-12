@@ -37,133 +37,40 @@ vi zoo.cfg
     server.0=192.168.80.10:20881:30881
     server.1=192.168.80.20:20882:30882
     server.2=192.168.80.30:20883:30883
+
 #其他两台机器同样操作，注意变换myid的值
 
 cd /usr/local/zookeeper-3.4.11/
 bin/zkServer.sh start
+
 #确认zkServer状态
 bin/zkServer.sh status
 ```
-# HADOOP #
-`tar -xzvf hadoop-2.7.4.tar.gz`
-<br>`mkdir /data/hadoop/tmp,/data/hadoop/hdfs/data,/data/hadoop/hdfs/name`
+# Kafka#
+`tar -xzf kafka_2.11-1.0.0.tgz`
+<br>`mv kafka_2.11-1.0.0 /usr/local`
+<br>`mkdir /data/kafka/logs`
 ```
-vi core-site.xml
-    <property>
-        <name>fs.defaultFS</name>
-        <value>hdfs://192.168.80.1:9000</value>
-    </property>
-    <property>
-        <name>hadoop.tmp.dir</name>
-        <value>file:/data/hadoop/tmp</value>
-    </property>
-    <property>
-        <name>io.file.buffer.size</name>
-        <value>131702</value>
-    </property>
-```
-```
-vi hdfs-site.xml
-    <property>
-        <name>dfs.namenode.name.dir</name>
-        <value>file:/data/hadoop/hdfs/name</value>
-    </property>
-    <property>
-        <name>dfs.datanode.data.dir</name>
-        <value>file:/data/hadoop/hdfs/data</value>
-    </property>
-    <property>
-        <name>dfs.replication</name>
-        <value>2</value>
-    </property>
-    <property>
-        <name>dfs.namenode.secondary.http-address</name>
-        <value>192.168.80.10:9001</value>
-    </property>
-    <property>
-        <name>dfs.webhdfs.enabled</name>
-        <value>true</value>
-    </property>
-    <property>
-        <name>dfs.namenode.datanode.registration.ip-hostname-check</name>
-        <value>false</value>
-    </property>
-```
-```
-vi mapred-site.xml
-    <property>
-        <name>mapreduce.framework.name</name>
-        <value>yarn</value>
-    </property>
-    <property>
-        <name>mapreduce.jobhistory.address</name>
-        <value>192.168.80.1:10020</value>
-    </property>
-    <property>
-        <name>mapreduce.jobhistory.webapp.address</name>
-        <value>192.168.80.1:19888</value>
-    </property>
-```
-```
-vi yarn-site.xml
-    <property>
-        <name>yarn.nodemanager.aux-services</name>
-        <value>mapreduce_shuffle</value>
-    </property>
-    <property>
-        <name>yarn.nodemanager.auxservices.mapreduce.shuffle.class</name>
-        <value>org.apache.hadoop.mapred.ShuffleHandler</value>
-    </property>
-    <property>
-        <name>yarn.resourcemanager.address</name>
-        <value>192.168.80.1:8032</value>
-    </property>
-    <property>
-        <name>yarn.resourcemanager.scheduler.address</name>
-        <value>192.168.80.1:8030</value>
-    </property>
-    <property>
-        <name>yarn.resourcemanager.resource-tracker.address</name>
-        <value>192.168.80.1:8031</value>
-    </property>
-    <property>
-        <name>yarn.resourcemanager.admin.address</name>
-        <value>192.168.80.1:8033</value>
-    </property>
-    <property>
-        <name>yarn.resourcemanager.webapp.address</name>
-        <value>192.168.80.1:8088</value>
-    </property>
-```
-```
-vi hadoop-env.sh
-    export JAVA_HOME=/home/jdk1.8.0_152
-```
-```
-vi yarn-env.sh
-    export JAVA_HOME=/home/jdk1.8.0_152
-```
-```
-vi slaves
-    192.168.80.10
-    192.168.80.20
-```
-```
-bin/hdfs namenode -format
-sbin/start-all.sh
+cd /usr/local/kafka_2.11-1.0.0/config
+vi server.properties
+    broker.id=0
+    listeners=PLAINTEXT://192.168.80.10:9092
+    log.dirs=/data/kafka/logs
+    num.partitions=3
+    zookeeper.connect=192.168.80.10:2181,192.168.80.20:2181,192.168.80.30:2181
 
-or
+#其他两台机器同样操作，注意变换 broker.id的值
 
-sbin/start-dfs.sh
-sbin/start-yarn.sh
+cd ../
+./bin/kafka-server-start.sh config/server.properties &
+
+./bin/kafka-topics.sh -zookeeper 10.1.1.20:2181,10.1.1.21:2181,10.1.1.22:2181 -list
+./bin/kafka-topics.sh -zookeeper 10.1.1.20:2181,10.1.1.21:2181,10.1.1.22:2181 -topic test -replication-factor 2 -partitions 3 -create
+
+./bin/kafka-console-producer.sh -broker-list 10.1.1.20:9092,10.1.1.21:9092,10.1.1.22:9092 -topic test
+./bin/kafka-console-consumer.sh -zookeeper 10.1.1.20:2181,10.1.1.21:2181,10.1.1.22:2181 - from-begining -topic test
+
 ```
-```
-systemctl status firewalld.service
-systemctl stop firewalld.service
-systemctl disable firewalld.service
-```
-http://192.168.80.1:8088/
-<br>http://192.168.80.1:50070/
 
 # SPARK #
 ```
