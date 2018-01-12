@@ -20,7 +20,7 @@ cat id_rsa_30.pub >> authorized_keys
 ```
 ## 软件下载 ##
 &nbsp;&nbsp;&nbsp;&nbsp;[kafka_2.11-1.0.0](https://www.apache.org/dyn/closer.cgi?path=/kafka/1.0.0/kafka_2.11-1.0.0.tgz)&nbsp;&nbsp;&nbsp;&nbsp;[zookeeper-3.4.11](https://www.apache.org/dyn/closer.cgi/zookeeper/)
-# JDK、SCALA #
+# Zookeeper #
 ```
 tar -xzvf jdk-8u152-linux-x64.tar.gz
 
