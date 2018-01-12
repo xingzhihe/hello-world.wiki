@@ -56,7 +56,7 @@ vi core-site.xml
     </property>
     <property>
         <name>hadoop.tmp.dir</name>
-        <value>file:/home/hadoop/tmp</value>
+        <value>file:/data/hadoop/tmp</value>
     </property>
     <property>
         <name>io.file.buffer.size</name>
