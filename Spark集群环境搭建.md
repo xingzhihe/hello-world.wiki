@@ -210,7 +210,7 @@ sbin/start-master.sh -h 192.168.80.20
 sbin/start-slave.sh spark://192.168.80.20:7077
 ```
 ```
-sbin/spark-shell  --master spark://192.168.80.20:7077
+bin/spark-shell  --master spark://192.168.80.20:7077
 sc.textFile("hdfs://192.168.80.1:9000/softwares/集群环境搭建.txt").flatMap(_.split(" ")).map((_,1)).reduceByKey(_+_).saveAsTextFile("hdfs://192.168.80.1:9000/output")
 ```
 http://192.168.80.20:8080/
