@@ -37,18 +37,12 @@ vi zoo.cfg
     server.0=192.168.80.10:20881:30881
     server.1=192.168.80.20:20882:30882
     server.2=192.168.80.30:20883:30883
+#其他两台机器同样操作，注意变换myid的值
 
-
-
-tar -xzvf scala-2.11.8.tgz
-
-vi /etc/profile
-    export JAVA_HOME=/home/jdk1.8.0_152
-    export SCALA_HOME=/home/scala-2.11.8
-    export PATH=$JAVA_HOME/bin:$SCALA_HOME/bin:$PATH
-source /etc/profile
-
-scala -version
+cd /usr/local/zookeeper-3.4.11/
+bin/zkServer.sh start
+#确认zkServer状态
+bin/zkServer.sh status
 ```
 # HADOOP #
 `tar -xzvf hadoop-2.7.4.tar.gz`
