@@ -1,9 +1,9 @@
 cd /opt/cloudera/parcels/KAFKA/lib/kafka
 
-# kafka log.dirs
+## kafka log.dirs
 ls /var/local/kafka/data/
 
-# 查看topic列表
+## 查看topic列表
 bin/kafka-topics.sh --zookeeper 10.10.8.102:2181 --list
 # 删除topic
 bin/kafka-topics.sh --zookeeper 10.10.8.102:2181 --delete --topic bsdt_phmx_hxz
