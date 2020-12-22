@@ -15,7 +15,7 @@ server_id=1393307
 binlog_format=ROW
 general_log=ON
 
-# InnoDB settings
+\# InnoDB settings
 innodb_file_per_table = 1
 innodb_flush_log_at_trx_commit  = 2
 innodb_log_buffer_size = 64M
