@@ -2,12 +2,13 @@ mysqld_safe  --defaults-file=/data/mysql/gs/my.cnf &
 
 mysqladmin -uroot -h127.0.0.1 -P3307 -p shutdown
 
-
+```
 cd /opt/software/mysql3307
 mkdir data
 mkdir conf
 
 vi conf/mysqld.cnf
+```
 
 ```
 [mysqld]
