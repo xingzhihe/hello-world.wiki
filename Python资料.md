@@ -18,16 +18,16 @@ import subprocess
 import ssh
 import logging
 
-ch_host = "10.1.23.134"
-ch_user = "dba"
-ch_pwd = "dba"
+ch_host = "10.1.23.XX"
+ch_user = "XXX"
+ch_pwd = "XXX"
 
-dn_host = "10.2.43.9"
-dn_user = "jp"
-dn_pwd = "lco8PssHa95JZS@bw"
+dn_host = "10.2.43.XX"
+dn_user = "XXX"
+dn_pwd = "XXX"
 
-local_file = "/home/xingzhihe/clickhouse/gjzs/gjzs1203.csv"
-remote_file = "/home/jp/gjzs1203.csv"
+local_file = "/home/XXXX/clickhouse/gjzs/gjzs1203.csv"
+remote_file = "/home/XXX/gjzs1203.csv"
 
 logger = logging.getLogger("mylog")
 logger.setLevel(level=logging.DEBUG)
