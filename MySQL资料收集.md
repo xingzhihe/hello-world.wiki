@@ -8,7 +8,7 @@ mkdir data
 mkdir conf
 
 vi conf/mysqld.cnf
-[mysqld]
+[[mysqld]]
 log_bin=mysql-bin
 server_id=1393307
 binlog_format=ROW
